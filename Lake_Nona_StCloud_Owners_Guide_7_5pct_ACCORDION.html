@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lake Nona & St. Cloud Owner's Guide | Verandah Properties</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #008C82;
+    --teal-dark: #006B62;
+    --teal-light: #E6F4F3;
+    --teal-mid: #b2d8d8;
+    --gold: #D4AF50;
+    --gold-light: #FBF5E0;
+    --dark: #1a1a1a;
+    --mid: #3d3d3d;
+    --muted: #777;
+    --border: #e2ddd5;
+    --bg: #f9f8f5;
+    --white: #fff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.7; font-size: 15px; }
+  a { color: var(--teal); }
+
+  /* ── HEADER ── */
+  .site-header { background: var(--dark); padding: 14px 40px; display: flex; justify-content: space-between; align-items: center; }
+  .site-header .brand { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--white); letter-spacing: .03em; }
+  .site-header .brand span { color: var(--gold); }
+  .site-header .tagline { font-size: 11px; color: rgba(255,255,255,.45); letter-spacing: .08em; text-transform: uppercase; }
+
+  /* ── HERO ── */
+  .hero { background: var(--dark); padding: 64px 60px 56px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--gold), var(--teal)); }
+  .hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 85% 40%, rgba(0,140,130,.12) 0%, transparent 60%); pointer-events: none; }
+  .hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .hero-exclusive { font-size: 12px; color: rgba(212,175,80,.65); font-style: italic; margin-bottom: 22px; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 5vw, 56px); font-weight: 300; color: var(--white); line-height: 1.15; max-width: 640px; margin-bottom: 20px; position: relative; }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub { font-size: 15px; color: rgba(255,255,255,.58); max-width: 500px; line-height: 1.65; position: relative; }
+
+  /* ── EXCLUSIVE BAND ── */
+  .excl-band { background: var(--gold-light); border-left: 4px solid var(--gold); padding: 18px 60px; }
+  .excl-band p { font-size: 14px; color: #78350f; line-height: 1.6; }
+  .excl-band strong { font-weight: 600; }
+
+  /* ── SHORT VERSION ── */
+  .short-ver { background: var(--white); border-bottom: 1px solid var(--border); padding: 40px 60px; }
+  .short-ver-label { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+  .short-ver p { font-size: 15px; color: var(--mid); line-height: 1.75; max-width: 720px; }
+  .short-ver p strong { color: var(--dark); }
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 28px 0 24px; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .stat { padding: 20px 22px; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: none; }
+  .stat-label { font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .stat-value { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--teal-dark); line-height: 1; margin-bottom: 4px; }
+  .stat-sub { font-size: 12px; color: var(--muted); }
+  .short-ver .cta-line { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .short-ver .cta-line a { color: var(--teal); font-weight: 500; text-decoration: none; }
+
+  /* ── STAGE NAV ── */
+  .stage-nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 60px; display: flex; gap: 0; overflow-x: auto; }
+  .stage-nav a { display: flex; align-items: center; gap: 8px; padding: 18px 20px; font-size: 12px; font-weight: 500; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; transition: all .18s; }
+  .stage-nav a:hover { color: var(--teal); border-bottom-color: var(--teal); }
+  .stage-nav a .num { width: 20px; height: 20px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: var(--muted); flex-shrink: 0; transition: all .18s; }
+  .stage-nav a:hover .num { background: var(--teal); color: var(--white); }
+  .nav-hint { padding: 10px 60px; font-size: 12px; color: var(--muted); background: var(--bg); border-bottom: 1px solid var(--border); font-style: italic; }
+
+  /* ── STAGE WRAPPER ── */
+  .stage-wrap { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+
+  /* ── STAGE ── */
+  .stage { padding: 64px 0 0; scroll-margin-top: 20px; }
+  .stage-badge { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .stage-badge::after { content: ''; flex: 1; height: 1px; background: var(--teal-mid); }
+  .stage h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 40px); font-weight: 300; color: var(--dark); line-height: 1.2; margin-bottom: 22px; }
+  .stage h2 em { font-style: italic; color: var(--teal); }
+  .stage-intro { font-size: 15px; color: var(--mid); line-height: 1.8; margin-bottom: 32px; }
+
+  /* ── NUMBERED STEPS ── */
+  .steps { margin: 28px 0; }
+  .step { display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .step:last-child { border-bottom: none; }
+  .step-num { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; color: var(--teal); line-height: 1; flex-shrink: 0; width: 48px; text-align: center; margin-top: -5px; }
+  .step-body h4 { font-size: 15px; font-weight: 500; color: var(--dark); margin-bottom: 7px; }
+  .step-body p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* ── ACCORDION ── */
+  .accordion { margin: 8px 0; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .accordion + .accordion { margin-top: 8px; }
+  .acc-btn { width: 100%; background: var(--white); border: none; cursor: pointer; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; transition: background .15s; }
+  .acc-btn:hover { background: var(--teal-light); }
+  .acc-btn .acc-tag { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); flex-shrink: 0; min-width: 64px; }
+  .acc-btn .acc-q { font-size: 14px; font-weight: 500; color: var(--dark); flex: 1; }
+  .acc-btn .acc-icon { font-size: 18px; color: var(--teal); flex-shrink: 0; transition: transform .2s; line-height: 1; }
+  .acc-btn[aria-expanded="true"] .acc-icon { transform: rotate(45deg); }
+  .acc-body { display: none; padding: 0 20px 20px 20px; background: var(--white); }
+  .acc-body.open { display: block; }
+  .acc-body p { font-size: 14px; color: var(--mid); line-height: 1.8; margin-bottom: 14px; }
+  .acc-body p:last-child { margin-bottom: 0; }
+  .acc-body ul { margin: 10px 0 14px 18px; }
+  .acc-body ul li { font-size: 14px; color: var(--mid); line-height: 1.75; margin-bottom: 6px; }
+  .acc-body ul li strong { color: var(--dark); font-weight: 500; }
+  .acc-body table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+  .acc-body table thead tr { background: var(--dark); }
+  .acc-body table thead th { padding: 10px 12px; text-align: left; font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+  .acc-body table tbody tr { border-bottom: 1px solid var(--border); }
+  .acc-body table tbody tr:nth-child(even) { background: var(--bg); }
+  .acc-body table tbody tr.hl { background: var(--teal-light) !important; }
+  .acc-body table td { padding: 11px 12px; color: var(--mid); }
+  .acc-body table td:first-child { color: var(--dark); font-weight: 500; }
+  .acc-body table td.val { color: var(--teal-dark); font-weight: 600; font-family: 'Cormorant Garamond', serif; font-size: 16px; }
+  .acc-body .note { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 12px; line-height: 1.65; }
+
+  /* ── CALLOUT BOXES ── */
+  .callout-dark { background: var(--dark); border-radius: 4px; padding: 32px 36px; margin: 32px 0; position: relative; overflow: hidden; }
+  .callout-dark::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold); }
+  .callout-dark .cd-label { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .callout-dark p { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--white); line-height: 1.55; font-style: italic; }
+  .callout-teal { background: var(--teal-light); border-left: 3px solid var(--teal); border-radius: 0 4px 4px 0; padding: 22px 26px; margin: 20px 0; }
+  .callout-teal .ct-label { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 10px; }
+  .callout-teal p { font-size: 14px; color: var(--teal-dark); line-height: 1.7; }
+
+  /* ── TEAM CARDS ── */
+  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0; }
+  .team-card { background: var(--white); border: 1px solid var(--border); padding: 22px; display: flex; gap: 14px; border-radius: 4px; }
+  .team-av { width: 44px; height: 44px; background: var(--teal); border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--white); }
+  .team-name { font-size: 14px; font-weight: 500; color: var(--dark); margin-bottom: 2px; }
+  .team-title { font-size: 11px; color: var(--teal); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+  .team-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── SHIELD GRID ── */
+  .shield-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 20px 0; }
+  .shield-item { background: var(--white); border: 1px solid var(--border); border-top: 2px solid var(--teal); padding: 18px; border-radius: 0 0 4px 4px; }
+  .shield-amt { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--teal-dark); line-height: 1; margin-bottom: 6px; }
+  .shield-lbl { font-size: 12px; font-weight: 500; color: var(--dark); margin-bottom: 4px; }
+  .shield-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ── EVERYTHING INCLUDED ── */
+  .everything { background: var(--white); border: 1px solid var(--border); border-radius: 4px; padding: 32px; margin: 40px 0; }
+  .everything h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: var(--dark); margin-bottom: 6px; }
+  .everything .ev-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+  .ev-list { list-style: none; margin: 0; padding: 0; }
+  .ev-list li { font-size: 14px; color: var(--mid); padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; gap: 10px; align-items: flex-start; line-height: 1.6; }
+  .ev-list li:last-child { border-bottom: none; }
+  .ev-list li::before { content: '✓'; color: var(--teal); font-weight: 600; flex-shrink: 0; margin-top: 1px; }
+  .ev-list li strong { color: var(--dark); font-weight: 500; }
+
+  /* ── CALCULATOR ── */
+  .calc-section { background: var(--dark); padding: 52px 60px; margin-top: 60px; }
+  .calc-section h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; color: var(--white); margin-bottom: 10px; }
+  .calc-section h2 em { font-style: italic; color: var(--gold); }
+  .calc-section .calc-sub { font-size: 14px; color: rgba(255,255,255,.55); margin-bottom: 32px; }
+  .calc-inner { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 4px; padding: 28px; max-width: 500px; }
+  .calc-inner h3 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: rgba(255,255,255,.8); margin-bottom: 20px; }
+  .calc-row { margin-bottom: 16px; }
+  .calc-row label { display: block; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 6px; }
+  .calc-row input { width: 100%; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); border-radius: 3px; padding: 10px 14px; font-size: 15px; color: var(--white); font-family: 'DM Sans', sans-serif; outline: none; }
+  .calc-row input:focus { border-color: var(--teal); }
+  .calc-output { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .calc-out-item .out-label { font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 6px; }
+  .calc-out-item .out-val { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--gold); }
+  .calc-note { font-size: 12px; color: rgba(255,255,255,.35); margin-top: 16px; line-height: 1.6; font-style: italic; }
+
+  /* ── FOOTER CTA ── */
+  .footer-cta { background: var(--dark); border-top: 1px solid rgba(255,255,255,.08); padding: 48px 60px; display: flex; gap: 60px; align-items: flex-start; }
+  .footer-cta h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--white); line-height: 1.3; margin-bottom: 14px; max-width: 380px; }
+  .footer-cta h2 em { font-style: italic; color: var(--gold); }
+  .footer-cta p { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.7; max-width: 380px; margin-bottom: 24px; }
+  .footer-cta a.btn { display: inline-block; background: var(--teal); color: var(--white); text-decoration: none; padding: 13px 32px; font-size: 13px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; border-radius: 2px; }
+  .footer-cta a.btn:hover { background: var(--teal-dark); }
+  .footer-contact { flex-shrink: 0; }
+  .footer-contact .fc-brand { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--white); margin-bottom: 12px; }
+  .footer-contact .fc-brand span { color: var(--gold); }
+  .footer-contact p { font-size: 13px; color: rgba(255,255,255,.45); line-height: 1.9; }
+  .footer-contact a { color: rgba(255,255,255,.6); text-decoration: none; }
+  .footer-bottom { background: var(--dark); border-top: 1px solid rgba(255,255,255,.06); padding: 16px 60px; font-size: 11px; color: rgba(255,255,255,.3); line-height: 1.6; }
+
+  /* ── DIVIDER ── */
+  .divider { display: flex; align-items: center; gap: 16px; margin: 52px 0 0; }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-mark { font-size: 14px; color: var(--gold); }
+
+  @media(max-width:680px){
+    .hero,.short-ver,.excl-band { padding-left: 24px; padding-right: 24px; }
+    .site-header { padding: 12px 24px; }
+    .stage-nav { padding-left: 24px; }
+    .nav-hint { padding: 10px 24px; }
+    .stage-wrap { padding: 0 20px; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .shield-grid { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .footer-cta { flex-direction: column; padding: 36px 24px; gap: 32px; }
+    .footer-bottom { padding: 14px 24px; }
+    .calc-section { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SITE HEADER -->
+<header class="site-header">
+  <div class="brand">Verandah <span>Properties</span>, LLC</div>
+  <div class="tagline">Lake Nona · Greater Orlando</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Lake Nona & St. Cloud Owner's Guide</div>
+  <div class="hero-exclusive">Exclusively for Lake Nona & St. Cloud Clientele</div>
+  <h1>From first conversation<br>to <em>fully managed.</em></h1>
+  <p class="hero-sub">If you've been thinking about renting your Lake Nona or St. Cloud home, you probably have questions — and the most important ones are often the ones you don't know to ask yet. This walks you through every stage of working with us, in plain language, so nothing catches you off guard.</p>
+</div>
+
+<!-- EXCLUSIVE BAND -->
+<div class="excl-band">
+  <p>⭐ <strong>Lake Nona & St. Cloud Exclusive Rate:</strong> As a Lake Nona owner you receive our preferred monthly management fee of <strong>7.5%</strong> — exclusively available to owners in our Lake Nona and St. Cloud markets. This rate is reflected throughout this guide.</p>
+</div>
+
+<!-- SHORT VERSION -->
+<div class="short-ver">
+  <div class="short-ver-label">The short version</div>
+  <p>We place well-qualified tenants, manage your property completely, and handle everything that comes up — so you don't have to. Our fee is <strong>7.5% of rent collected monthly</strong>, plus a one-time leasing fee of <strong>50% of first month's rent</strong> when we place your tenant. You get a dedicated point of contact, a 24/7 owner portal, full financial transparency, and — included free your first year — comprehensive Landlord Shield protection covering accidental and malicious damage, lost rent, eviction costs, and $1M in liability.</p>
+  <div class="stat-row">
+    <div class="stat">
+      <div class="stat-label">Monthly fee</div>
+      <div class="stat-value">7.5%</div>
+      <div class="stat-sub">of rent — Lake Nona & St. Cloud exclusive</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Leasing fee (once)</div>
+      <div class="stat-value">50%</div>
+      <div class="stat-sub">first month</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Renewal fee</div>
+      <div class="stat-value">$200</div>
+      <div class="stat-sub">flat</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Protection (Year 1)</div>
+      <div class="stat-value">Free</div>
+      <div class="stat-sub">Landlord Shield included</div>
+    </div>
+  </div>
+  <p class="cta-line">Ready to talk? <a href="tel:4074155478">Call or text Pamela at (407) 415-5478</a> — or keep reading for the full picture.</p>
+</div>
+
+<!-- STAGE NAV -->
+<nav class="stage-nav">
+  <a href="#s1"><span class="num">1</span>We're a fit</a>
+  <a href="#s2"><span class="num">2</span>Prepare & onboard</a>
+  <a href="#s3"><span class="num">3</span>Market & show</a>
+  <a href="#s4"><span class="num">4</span>Screen & place</a>
+  <a href="#s5"><span class="num">5</span>Active management</a>
+  <a href="#s6"><span class="num">6</span>Maintenance</a>
+  <a href="#s7"><span class="num">7</span>Renewal & beyond</a>
+</nav>
+<div class="nav-hint">Click any stage to jump ahead — or simply scroll.</div>
+
+<!-- STAGE WRAPPER -->
+<div class="stage-wrap">
+
+  <!-- ── STAGE 1 ── -->
+  <div class="stage" id="s1">
+    <div class="stage-badge">Stage 1</div>
+    <h2>We've decided we're <em>a good fit.</em> Now what?</h2>
+    <p class="stage-intro">We know this is a big step — handing over the keys to something you've invested in takes real trust. We don't take that lightly. Getting started with Verandah is designed to feel easy, not overwhelming, from the very first moment.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Send us a video walkthrough — or photos</h4>
+          <p>Before anything else, we want to get an initial sense of the property. A short video walkthrough on your phone or current photos is a great starting point — it gives us everything we need to begin the conversation and make preliminary recommendations. Please note this is a preliminary step only. Our New Client Liaison will schedule a formal on-site walk-through once the property is confirmed show-ready and we are ready to move forward together.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>We review and come back to you with a clear, honest picture</h4>
+          <p>We'll look at what you've sent and come back to you with specific, practical feedback — what's already in great shape, what could use attention, and exactly how our vendors can help get you there quickly. We know this can feel like a lot of unknowns right now. Our job is to replace that uncertainty with a clear, manageable plan — and to make sure you feel supported every step of the way.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Documents arrive in small, manageable pieces</h4>
+          <p>We need quite a bit of information from you — property details, HOA rules, utilities, insurance, amenities, and everything that makes your property uniquely marketable. Rather than pile it all on at once, we send it in stages as we need it. The more complete your information, the better equipped we are to market your property properly, prepare a fully covered lease, and manage your account without dropped balls or back-and-forth down the road.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Your New Client Liaison — your one dedicated contact</h4>
+          <p>From the moment you're onboarded through your entire first leasing cycle, you have one person assigned to you — and that's who you'll hear from. No bouncing around between team members, no confusion about who to call. Your liaison is your direct line into Verandah. They'll keep you updated on showing activity, applicant feedback, and if any pricing adjustments are needed to reduce vacancy. If they don't have an answer, they know exactly who on our team does, and they'll get it back to you. You're never left wondering what's happening with your property.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEES -->
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Fees</span>
+        <span class="acc-q">What does it cost to work with Verandah?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Three fees make up the standard cost of working with us. That's it.</p>
+        <table>
+          <thead><tr><th>Fee</th><th>Amount</th><th>When it applies</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>Monthly management fee <small style="color:var(--teal);font-weight:400;"> — Lake Nona &amp; St. Cloud Exclusive</small></td><td class="val">7.5% of rent</td><td>Each month rent comes in. At $2,200/mo, that's $165.</td></tr>
+            <tr><td>Leasing fee</td><td class="val">50% first month</td><td>Once, when your new tenant's lease is signed. At $2,200/mo, that's $1,100 — one time per tenancy.</td></tr>
+            <tr><td>Lease renewal fee</td><td class="val">$200 flat</td><td>When your existing tenant renews. No new leasing fee — just $200.</td></tr>
+          </tbody>
+        </table>
+        <p>The marketing fee is <strong>waived for your entire first year.</strong> After that, a $100 fee applies per future tenant placement.</p>
+        <p>We only charge the monthly management fee when rent is collected. If your property is vacant, there's no management fee for that month. Our incentive is the same as yours — get it rented quickly to a qualified resident.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Fees</span>
+        <span class="acc-q">Are there any fees outside the standard three?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>A handful of situational fees exist — they're rare, and we want you to know about them upfront so there are never any surprises.</p>
+        <ul>
+          <li><strong>Tenant takeover fee — $250:</strong> Only if a tenant is already in place when we assume management. Covers the administrative setup of bringing them into our system.</li>
+          <li><strong>Transition fee — $500:</strong> Only if, after a full year, you choose to move to self-management or a different company. Covers the handoff of all records, accounting, keys, and communications.</li>
+          <li><strong>Eviction-related costs:</strong> In the unlikely event of an eviction, legal costs are the owner's responsibility — however, these are largely covered under your Landlord Shield protection (included free Year 1).</li>
+          <li><strong>Early cancellation (within 90 days):</strong> If you cancel in the first 90 days, we ask for reimbursement of any actual costs we've already incurred — specifically professional photography and any third-party inspection. Invoices provided at cost.</li>
+        </ul>
+        <p class="note">That's the full picture. No hidden charges, no surprise line items on your monthly statement.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Setup</span>
+        <span class="acc-q">What is the $500 owner reserve and why is it required?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Before we market your property, we require a <strong>$500 operating reserve</strong> held in our trust account. This is not a fee — it's your money, set aside specifically for your property.</p>
+        <p>It exists so that when a routine repair comes up — a broken garbage disposal, a clogged drain, a smoke detector — we can handle it immediately without a wire transfer delay from you. Timing matters in property management, and your tenant's experience matters.</p>
+        <p>If the reserve is used, it's replenished from the next month's rent before your disbursement is sent. You'll see every penny accounted for on your monthly statement.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STAGE 2 ── -->
+  <div class="stage" id="s2">
+    <div class="stage-badge">Stage 2</div>
+    <h2>Getting your property <em>show-ready.</em></h2>
+    <p class="stage-intro">This is often the stage new owners feel most uncertain about — and we get that. What needs to be done? How much will it cost? Who handles it? We walk you through all of it. You'll never be handed a list and left to figure it out alone. Our vendors become your vendors, and we're right beside you through this whole transition.</p>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Prep</span>
+        <span class="acc-q">What does "show-ready" actually mean?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Show-ready means a potential renter can look at your property and genuinely picture moving in that day. It's not about perfection — it's about communicating care and standards.</p>
+        <p><strong>Interior:</strong> Deep clean throughout, fresh neutral paint, all appliances clean and functioning, updated light and plumbing fixtures (within the last 5 years), carpet professionally cleaned or replaced, hard floors clean with no excessive wear.</p>
+        <p><strong>Exterior:</strong> Lawn mowed, trimmed, and edged; irrigation on automatic; fresh mulch in beds; no weeds; power-washed if needed (in Florida, this is typically every year or two); pool clean and blue.</p>
+        <p>We provide you with our full "Rent Ready" checklist during onboarding — and we're here to guide you through it. This is not meant to overwhelm; it's meant to protect your investment from day one.</p>
+        <p>You can rent a property that's not quite move-in ready. But we can assure you it won't be to a highly qualified tenant. The quality of what you present communicates what you expect in return.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Prep</span>
+        <span class="acc-q">Do I have to find my own contractors to get it ready?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Not at all — and we wouldn't want you to feel like you have to figure that out on your own. We make our vetted vendor network available to you directly — cleaners, painters, flooring professionals, landscapers, handymen. These are people we've worked with for years and genuinely trust with the properties we manage.</p>
+        <p>There's something else we love about this part: meeting our vendors during the make-ready process gives you an early, real look at our extended team. By the time your property goes live, you won't just be trusting Verandah — you'll know some of the people caring for your property alongside us. That kind of transparency matters to us, and we think it'll matter to you too.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Insurance</span>
+        <span class="acc-q">What happens to my homeowner's insurance when I rent?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>This is one of the most important things to handle before your property goes live. Your standard homeowner's policy typically does not cover a rental situation — you'll need to convert it to a <strong>landlord policy</strong> (sometimes called a dwelling fire policy).</p>
+        <p>You'll also be required to add <strong>Verandah Properties as an additional insured</strong> on your policy. Minimum coverage required: $100,000 per person / $300,000 per occurrence in public liability.</p>
+        <p>Here's some good news: during your first year, our <strong>Landlord Shield coverage</strong> (more on that below) fulfills the additional insured requirement — so you have a grace period to get your policy properly updated without being out of compliance from day one.</p>
+        <p>We also mandate that your tenants carry a minimum of <strong>$100,000 in liability insurance</strong> covering damage to the property such as fire or flooding. We strongly encourage them to carry renters insurance for their personal belongings as well, though that protects them — not the property.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Protection</span>
+        <span class="acc-q">What is Landlord Shield — and what does it actually cover?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Every Verandah-managed property is automatically enrolled in our <strong>Landlord Shield coverage (SureVestor Protection Plus Bundle)</strong> — at no cost to you for the first full year. This is one of the most meaningful protections we offer, and it kicks in from day one.</p>
+        <div class="shield-grid">
+          <div class="shield-item"><div class="shield-amt">$100,000</div><div class="shield-lbl">Accidental Tenant Damage</div><div class="shield-desc">Fire, smoke, or water damage caused accidentally — no deductible.</div></div>
+          <div class="shield-item"><div class="shield-amt">$35,000</div><div class="shield-lbl">Malicious Tenant Damage</div><div class="shield-desc">Deliberate damage. Plus $15,000 for theft or damage caused by theft.</div></div>
+          <div class="shield-item"><div class="shield-amt">25 weeks</div><div class="shield-lbl">Lost Rent Coverage</div><div class="shield-desc">If a tenant stops paying and eviction begins.</div></div>
+          <div class="shield-item"><div class="shield-amt">$5,000</div><div class="shield-lbl">Eviction Costs</div><div class="shield-desc">Plus $600 for sheriff fees and rekeying locks.</div></div>
+          <div class="shield-item"><div class="shield-amt">$1,000,000</div><div class="shield-lbl">Liability Protection</div><div class="shield-desc">Third-party claims — no deductible. Fulfills additional insured requirement Year 1.</div></div>
+          <div class="shield-item"><div class="shield-amt">Year 1</div><div class="shield-lbl">Included Free</div><div class="shield-desc">Continue for $55/month or $600/year after Year 1. Most owners keep it.</div></div>
+        </div>
+        <p class="note">Maximum rental limit: $3,000/month. You cannot purchase SureVestor coverage independently — it is exclusive to Verandah-managed properties.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STAGE 3 ── -->
+  <div class="stage" id="s3">
+    <div class="stage-badge">Stage 3</div>
+    <h2>Marketing your property <em>the right way.</em></h2>
+    <p class="stage-intro">Once your property is ready, we take over completely. You don't need to manage showings, field calls, or wonder if anyone's looking. We handle all of it — and we keep you informed every step of the way so you always know where things stand.</p>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Marketing</span>
+        <span class="acc-q">Why don't you list the property until it's fully ready?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>This is a deliberate philosophy — and one that protects you. Today's renters are doing their research entirely online before ever setting foot in a property. The moment a listing goes live, the clock starts ticking on Zillow.</p>
+        <p>A property that sits on Zillow for 30+ days sends a signal: something's wrong. Even if the reason is simply that the property wasn't ready at listing, the damage to first impressions is real. Highly qualified renters move quickly and pass on anything that looks like it's been sitting.</p>
+        <p>We also <strong>do not show occupied properties.</strong> A well-qualified renter wants to see exactly what they're moving into — not someone else's furniture, not a home in mid-transition. We show properties that are vacant, clean, and ready. That's what attracts the tenant you want.</p>
+        <p>We start the Zillow marketing clock when the property is ready — not before. This is one of the most important decisions in the leasing process and it's one most owners don't think about until it's too late.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Marketing</span>
+        <span class="acc-q">Where exactly is my property marketed?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Across all of the channels that matter — and a few that most property managers can't offer:</p>
+        <ul>
+          <li><strong>MLS (Multiple Listing Service):</strong> Verandah is a licensed Realtor and an active member of the MLS — which means your property is exposed to every Realtor and agent in the area. If they bring a qualified tenant who signs a lease, we pay them from our management fees — nothing additional from you.</li>
+          <li><strong>Zillow with virtual tour and floor plan:</strong> Our professional photographer produces a full virtual walkthrough and floor plan — features Zillow actively promotes, putting your listing ahead of the competition.</li>
+          <li><strong>Our website:</strong> Verandah specializes in Lake Nona and the Greater Orlando area — your property is featured within our market identity.</li>
+          <li><strong>All major rental platforms:</strong> Realtor.com, Apartments.com, Rent.com, and all other high-traffic rental sites.</li>
+          <li><strong>Social media:</strong> Instagram and Facebook — properties promoted to our audience and beyond.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Showings</span>
+        <span class="acc-q">How are showings handled — do I need to be available?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Not at all — and this is actually what modern renters want. Today's qualified prospects expect to tour on their own schedule, not wait for an appointment. We make that possible.</p>
+        <p>Once your property is show-ready, we install a <strong>Rently Smart Lockbox</strong> on the property. Qualified prospects can tour at any time that works for them, with no scheduling required from you.</p>
+        <p>Rently is far more than a lockbox. Before anyone can access it, they must verify their identity through a rigorous process — credit card verification, government ID, and a selfie taken at the property that must match their ID on file. We receive an instant notification every time a showing occurs. In years of using this system, we have not had issues.</p>
+        <p>All inquiries during business hours are handled by our live team. After hours, your New Client Liaison handles incoming questions to make sure no qualified prospect goes unanswered.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STAGE 4 ── -->
+  <div class="stage" id="s4">
+    <div class="stage-badge">Stage 4</div>
+    <h2>Finding the right resident — <em>not just any resident.</em></h2>
+    <p class="stage-intro">For most new owners, this is the part they worry about most — "what if we get the wrong person?" It's a fair concern. The tenant we place determines so much of your experience. This is where our 20+ years of pattern recognition and our multi-layer process do their most important work. You can breathe here. We've got it.</p>
+
+    <div class="callout-dark">
+      <div class="cd-label">From Pamela Syvertson — Owner & Broker</div>
+      <p>"After 20+ years in this business, here's what I've learned actually matters: Credit is the number one indicator. How someone manages their credit — their payment history, their obligations, how they've handled financial commitments over time — tells you a great deal about how they conduct themselves across the board. It's not just a score. It's a window into someone's character and accountability."</p>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Screening</span>
+        <span class="acc-q">How do you screen applicants?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Every applicant is evaluated across multiple layers — and every layer has to hold up. We are not a pass/fail checklist. We're looking at the full picture of who this person is.</p>
+        <ul>
+          <li><strong>Credit and financial history:</strong> The most reliable indicator. We review payment history, outstanding obligations, and overall credit profile — not just a score. We also look at <strong>mortgage history</strong>, which shows up on the credit report and tells us how someone handles their most significant financial commitment.</li>
+          <li><strong>Income verification:</strong> Gross monthly income of at least 2.5–3x the monthly rent, verified through pay stubs, tax returns, or bank statements. We verify the documents — we don't just take them at face value.</li>
+          <li><strong>Rental history:</strong> We contact previous landlords directly. How they maintained the property, whether they paid on time, how they communicated, how they left it.</li>
+          <li><strong>Document authenticity:</strong> We are trained to identify institutional fraud — including fabricated pay stubs, altered bank statements, and forged ID documents, which have become increasingly sophisticated. Fraudulent applications are caught and rejected.</li>
+          <li><strong>Social media and public record research:</strong> We've learned over 20+ years that a quick look at how someone presents themselves publicly adds meaningful context. We use every reasonable tool available to us to understand who we're placing in your home.</li>
+          <li><strong>Application behavior:</strong> How quickly someone responds, how they communicate, whether they ask thoughtful questions. These signals have flagged problems more times than we can count — and we pay attention to them.</li>
+        </ul>
+        <p class="note">We continue to add to our screening process as the landscape evolves. Only applicants who meet every standard we set are approved. Every single time.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Screening</span>
+        <span class="acc-q">What's the deal with Experian reporting — and why does it matter?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Every month, we report your tenant's payment directly to Experian — on time or late. Our residents know this from day one.</p>
+        <p>This is a powerful lever. For tenants who care about their credit (and our screening ensures they do), on-time rent payment is a direct investment in their financial profile. It keeps accountability front and center throughout the tenancy — not just at move-in.</p>
+        <p>It also means our well-qualified residents have real motivation beyond just avoiding late fees. Their credit score is on the line every single month. That changes behavior in the best possible way.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Screening</span>
+        <span class="acc-q">What about pets?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Our listings note that "pets will be considered." This is a deliberate policy — refusing all pets eliminates more than 50% of qualified renters immediately. The well-qualified tenants we work to place are responsible people who will not allow an animal to damage a home they value.</p>
+        <p>Every pet applicant goes through our professional pet screening service — it's part of the formal application process. Aggressive breeds are not permitted. Approved pets are documented; any unauthorized additions are a lease violation.</p>
+        <p>ESAs and service animals are processed through a verifiable application to ensure legal compliance.</p>
+        <p>Additionally, your property is enrolled in our <strong>Animal Protection Guarantee</strong> — up to $1,500 in pet-related damage coverage beyond the security deposit, included at no charge.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Lease</span>
+        <span class="acc-q">What happens once we find the right tenant?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>We handle everything: lease preparation, execution, security deposit collection, and a full move-in inspection — documented with photos and stored directly in your owner portal. Everything is yours.</p>
+        <p>One important note about our lease: <strong>there is no clause allowing tenants to break it.</strong> Your resident is fully responsible for rent and all lease obligations until they are replaced by a well-qualified tenant. This is one of the most important protections in good property management — and it's by design.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STAGE 5 ── -->
+  <div class="stage" id="s5">
+    <div class="stage-badge">Stage 5</div>
+    <h2>Once your tenant is in — <em>we take it from here.</em></h2>
+    <p class="stage-intro">This is where the relationship really begins. Your tenant is in, your property is generating income — and you have a real, dedicated team looking after it. People you can actually reach. People who know your property and care about getting things right. Here's who you'll be working with.</p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-av">M</div>
+        <div>
+          <div class="team-name">Megan Fairchild</div>
+          <div class="team-title">Director of Maintenance & Client Experience</div>
+          <p class="team-desc">Your main point of contact once the property is leased. Megan has been in single-family property management since graduating college — including time as a regional director with a large institutional landlord. She came back to boutique-style management because she loves doing it right. She goes the extra mile, every time. She is available by phone to discuss your account at any time.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-av">L</div>
+        <div>
+          <div class="team-name">Luz Reyes</div>
+          <div class="team-title">Client Experience Manager</div>
+          <p class="team-desc">Your dedicated bilingual Client Experience Manager. Luz ensures both owners and tenants have everything they need — HOA rules, maintenance coordination, lease enforcement, HOA notifications — all handled with professionalism and genuine care. She is professionally firm on compliance and genuinely servant-minded when it comes to the experience of everyone involved.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Portal</span>
+        <span class="acc-q">What can I see and do in my owner portal?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Think of your owner portal as your window into everything — available 24/7 from your phone or computer. It's designed to give you confidence and clarity without having to chase anyone down for answers.</p>
+        <ul>
+          <li>View incoming ACH deposits and payment history</li>
+          <li>Download monthly owner statements — every line item visible</li>
+          <li>View vendor invoices and maintenance history</li>
+          <li>Make owner contributions when needed</li>
+          <li>Access your inspection reports and all property documents</li>
+          <li>Download your annual 1099 for tax purposes</li>
+        </ul>
+        <p>Your New Client Liaison will personally walk you through the portal during onboarding — sitting with you, so to speak, until you're completely comfortable. You'll never be handed a login link and left to figure it out.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">HOA</span>
+        <span class="acc-q">What happens if my HOA sends a violation?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>We handle all HOA violations — whether they're tenant-caused or owner-responsibility — from start to close. Fully documented, every time.</p>
+        <p>For tenant-caused violations, we use lease-based leverage to manage and deter repeat behavior. HOAs have the ability to impose fines, and we take compliance seriously. Our process ensures violations are addressed promptly so they don't escalate.</p>
+        <p>All HOA fees and assessments remain the owner's financial responsibility. We monitor, manage, and close out violations — you cover the underlying HOA obligations.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Finance</span>
+        <span class="acc-q">When do I get paid — and what's deducted first?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Our accounting is overseen by a CPA — and owner disbursements go out on the <strong>8th of every month</strong> (or the next business day if the 8th falls on a weekend when our administrative office is closed). By the 8th, on-time tenant payments have cleared and your proceeds are ready.</p>
+        <p>Disbursements happen in this order: our management fees → any repair or vendor invoices → reserve replenishment → remaining balance to you. Everything is itemized on your monthly statement. Nothing is hidden, nothing is rounded up.</p>
+        <p>One more thing worth knowing: we maintain <strong>after-hours emergency maintenance dispatch</strong> for your residents. If something urgent happens at 10pm, your tenant has a way to reach us. Your investment and your tenant are covered around the clock.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Contact</span>
+        <span class="acc-q">Why can't I contact my tenant directly?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>We know this can feel counterintuitive — it's your property, after all. But this boundary is one of the most important ways we protect you, and once you understand why, it makes complete sense.</p>
+        <p>If you contact your tenant directly and a dispute later arises — about anything — those communications can become evidence in a legal proceeding. The moment you're in the chain of communication, you're also in the chain of liability. That's a risk we want to keep entirely off your plate.</p>
+        <p>Practically speaking, direct owner contact also makes it harder for us to enforce the lease on your behalf. If a tenant knows they can reach you directly, our ability to hold them accountable becomes much more difficult — and that ultimately hurts you.</p>
+        <p>Think of it the way you'd lean on an attorney to handle communication in a legal matter rather than calling the other party yourself. It's not distrust — it's smart protection. You have a whole team to handle this. Let us do our job for you.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STAGE 6 ── -->
+  <div class="stage" id="s6">
+    <div class="stage-badge">Stage 6</div>
+    <h2>We don't just <em>open work orders.</em></h2>
+    <p class="stage-intro">Maintenance is the part of owning a rental that keeps most people up at night. What happens when something breaks? Who decides what gets fixed? Who pays for it? We want to put your mind at ease — because this is something we've thought through deeply, and our process is built to protect both your investment and your peace of mind.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Every request is analyzed before anything happens</h4>
+          <p>Is it urgent? A liability risk? Actually the tenant's responsibility? We answer these questions first — every single time.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Urgent issues get smart, immediate response</h4>
+          <p>A broken A/C in a Florida summer is a priority — no debate. But before we dispatch, we walk your tenant through a full troubleshooting protocol. Many issues resolve within the hour without a single vendor fee. If troubleshooting doesn't resolve it, dispatch is immediate.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Safety or property damage risk? We act without delay</h4>
+          <p>Flooding, structural concerns, hazards — we move fast. For flooding, we guide tenants through shutting off the water supply in real time while coordinating vendor response simultaneously.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Tenant's responsibility? We handle the message</h4>
+          <p>If the issue is lease-defined tenant responsibility, we communicate it clearly and close the request. Your relationship with the tenant stays intact — we absorb the friction so you don't have to.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h4>Small items get logged and batched — not ignored</h4>
+          <p>For minor issues where mobilizing a vendor doesn't make financial sense, we document it and consolidate it into a future, more substantial work order. Nothing falls through the cracks — we're just deliberate with your money.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h4>Legitimate owner repairs are scheduled promptly</h4>
+          <p>When an issue is owner responsibility, we coordinate with our vetted vendor network and handle it. Your tenant's experience in the property reflects on your investment — we treat it that way.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Costs</span>
+        <span class="acc-q">Who pays for repairs — and do you need my approval every time?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Maintenance costs are the owner's responsibility unless the damage is clearly tenant-caused, in which case we pursue recovery through the deposit or lease remedies.</p>
+        <p>Approval works in tiers:</p>
+        <ul>
+          <li><strong>Routine repairs:</strong> Handled and you're notified. We don't need your signature on a broken garbage disposal — waiting creates delays, vendor trip charges, and frustrated tenants.</li>
+          <li><strong>Large-scale work</strong> (roof, HVAC replacement, major renovations): We get bids, present options, and proceed only with your authorization.</li>
+          <li><strong>Emergencies:</strong> Handled immediately. Florida law requires it — we notify you as soon as possible, but we cannot wait for approval when safety or property integrity is at risk.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Costs</span>
+        <span class="acc-q">How does the money move when a repair happens?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Repair costs are drawn from your <strong>$500 owner reserve</strong> and from rental proceeds as they come in. Most of the time, costs are simply deducted from your monthly rent before disbursement — no action needed from you at all.</p>
+        <p>If a repair requires funds beyond what's available in the reserve and current proceeds, we'll send you a request and you can pay directly through your owner portal online. This is uncommon, but the portal makes it straightforward when it happens.</p>
+        <p>Every vendor invoice appears as a clear line item on your monthly owner statement. Nothing is lumped together, nothing is unclear.</p>
+        <p>The reserve exists so a $120 plumbing call doesn't require a three-day approval process. It's your money, set aside for your property, and it keeps things moving for your tenant and for you.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Costs</span>
+        <span class="acc-q">What's a realistic maintenance budget to plan for?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>A useful planning rule: budget roughly <strong>1% of your property's value per year</strong> for maintenance. On a $350,000 home, that's $3,500/year — about $290/month set aside mentally.</p>
+        <p>In reality, most months will see nothing significant. Occasionally a year includes a larger item — HVAC service, water heater replacement, exterior painting. The 1% rule smooths that out over time.</p>
+        <p>Our maintenance triage process is specifically designed to minimize unnecessary spend — troubleshooting before dispatching, batching small repairs, and using a vetted vendor network with fair, consistent pricing.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Inspections</span>
+        <span class="acc-q">What inspections happen during the tenancy?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Documentation is non-negotiable at Verandah. Our team's performance is measured on it. Every inspection report belongs to you and is uploaded directly to your owner portal.</p>
+        <ul>
+          <li><strong>Move-in inspection:</strong> Fully documented with photos before your tenant takes possession. This becomes your property's baseline — your record, stored in your portal and protected.</li>
+          <li><strong>Interim inspections:</strong> Conducted while the tenant is in place to confirm the property is being maintained properly and to catch anything that needs attention early.</li>
+          <li><strong>Risk mitigation inspections:</strong> Proactive inspections to identify and address any liability concerns before they become problems — fully documented with photos and a written report, uploaded to your portal.</li>
+          <li><strong>Move-out inspection:</strong> Handled to the same standard as move-in. The direct comparison gives us the documentation needed to fairly and accurately apply any security deposit deductions beyond normal wear and tear.</li>
+        </ul>
+        <p class="note">All reports are yours. They live in your portal, available to you any time.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STAGE 7 ── -->
+  <div class="stage" id="s7">
+    <div class="stage-badge">Stage 7</div>
+    <h2>Renewal, move-out, <em>and the cycle continues.</em></h2>
+    <p class="stage-intro">You've made it through the hardest part — finding and placing a great tenant. Now we work to keep them. A good, stable tenancy is worth protecting, and that's exactly what we do. When the time does come for a transition, we handle it cleanly so the cycle continues without disruption to you.</p>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Renewal</span>
+        <span class="acc-q">How does lease renewal work?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>We start the renewal process about <strong>80 days before your lease expires</strong> — well ahead of the deadline, so there's no scramble. We pull current market data, make a clear recommendation, and handle the entire conversation with your tenant. You're kept informed throughout, and nothing moves without your awareness.</p>
+        <p>Our philosophy here is simple: a good tenant who pays on time, takes care of your home, and communicates well is genuinely worth keeping. We work hard to make renewal easy for residents we want to stay — and when renewal doesn't make sense, we're already quietly preparing for what comes next so there's no gap in momentum for you.</p>
+        <p>The renewal fee is <strong>$200 flat</strong> — no new leasing fee when your existing resident renews.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Move-out</span>
+        <span class="acc-q">What happens when a tenant leaves?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>When a tenancy ends, we handle the entire process — from coordinating the move-out with your resident to completing the final inspection and closing out their account properly.</p>
+        <p>The move-out inspection is documented to the same standard as move-in — the direct comparison gives us everything we need to handle any deposit deductions fairly, accurately, and with full documentation to back it up.</p>
+        <p>The security deposit settlement process is handled in strict compliance with Florida Statute, which has very specific procedures and defined timelines. We follow them carefully — because how this is handled protects you legally and reflects on the integrity of how we manage on your behalf. Once it's closed, the cycle starts fresh, and we carry everything we've learned into the next placement.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggle(this)" aria-expanded="false">
+        <span class="acc-tag">Move-out</span>
+        <span class="acc-q">What if a tenant needs to leave before their lease is up?</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <p>Our lease does not include a clause allowing tenants to simply break it. They are fully responsible for rent and lease obligations until they are replaced by a well-qualified tenant we've approved.</p>
+        <p>If a tenant needs to exit early, we manage that process — including finding a replacement and ensuring the financial exposure to you is minimized as much as possible. The tenant remains on the hook until a qualified replacement is in place.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVERYTHING INCLUDED -->
+  <div class="divider"><div class="divider-line"></div><div class="divider-mark">✦</div><div class="divider-line"></div></div>
+
+  <div class="everything">
+    <h3>Everything included with every Verandah-managed property.</h3>
+    <p class="ev-sub">No add-ons, no tiers, no surprises. This is what every owner receives — because we believe you shouldn't have to wonder if you're getting the full service.</p>
+    <ul class="ev-list">
+      <li><strong>Landlord Shield Coverage (Year 1 free)</strong> — $35K malicious damage, $100K accidental damage, 25 weeks lost rent, eviction costs, $1M liability</li>
+      <li><strong>Animal Protection Guarantee</strong> — up to $1,500 pet damage beyond the deposit</li>
+      <li>Professional marketing photography, virtual tour, and floor plan</li>
+      <li>MLS listing with Realtor co-op — Verandah covers cooperating agent commission</li>
+      <li>Zillow, Realtor.com, and all major rental platforms</li>
+      <li>Multi-layer tenant screening — credit, income, fraud detection, background, rental history</li>
+      <li>Rently Smart Lockbox — verified self-showings with identity confirmation and instant alerts</li>
+      <li>After-hours emergency maintenance dispatch for your residents</li>
+      <li>Secure 24/7 owner portal — statements, invoices, deposits, inspection reports, documents</li>
+      <li>Experian tenant payment reporting — monthly accountability built in</li>
+      <li>Monthly detailed owner statements — every line item visible, CPA-overseen accounting</li>
+      <li>Electronic 1099 delivery annually through your owner portal</li>
+      <li>Marketing fee waived for your entire first year</li>
+      <li>New Client Liaison assigned — your single point of contact through your full first leasing cycle</li>
+    </ul>
+  </div>
+
+</div><!-- end stage-wrap -->
+
+<!-- CALCULATOR -->
+<div class="calc-section">
+  <h2>Does renting <em>pencil out</em> for your property?</h2>
+  <p class="calc-sub">Plug in your numbers. See a directional picture of what to expect in Year 1 and beyond.</p>
+  <div class="calc-inner">
+    <h3>Estimate your net rental income</h3>
+    <div class="calc-row">
+      <label>Est. monthly rent ($)</label>
+      <input type="number" id="rent" value="2200" oninput="calc()">
+    </div>
+    <div class="calc-row">
+      <label>Monthly mortgage / PITI ($)</label>
+      <input type="number" id="mortgage" value="1500" oninput="calc()">
+    </div>
+    <div class="calc-row">
+      <label>Other monthly costs ($)</label>
+      <input type="number" id="other" value="250" oninput="calc()">
+    </div>
+    <div class="calc-output">
+      <div class="calc-out-item">
+        <div class="out-label">Monthly mgmt fee (7.5%)</div>
+        <div class="out-val" id="mgmt">$165</div>
+      </div>
+      <div class="calc-out-item">
+        <div class="out-label">Year 1 leasing fee (once)</div>
+        <div class="out-val" id="lease">$1,100</div>
+      </div>
+      <div class="calc-out-item">
+        <div class="out-label">Est. monthly cash flow</div>
+        <div class="out-val" id="monthly">$285/mo</div>
+      </div>
+      <div class="calc-out-item">
+        <div class="out-label">Est. annual net (Year 2+)</div>
+        <div class="out-val" id="annual">$2,320</div>
+      </div>
+    </div>
+    <p class="calc-note">A simplified estimate. Does not include property taxes, insurance, HOA dues, or maintenance reserves. Use this as a directional starting point — a full picture requires a conversation about your specific property.</p>
+  </div>
+</div>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <div>
+    <h2>Let's have a real conversation <em>about your property.</em></h2>
+    <p>There's no pressure, no pitch. Just a straightforward conversation with Pamela or Megan about your situation, your property, and whether this is the right path for you right now. We'd rather give you an honest answer than a sales call.</p>
+    <a href="tel:4074155478" class="btn">Call or text Pamela → (407) 415-5478</a>
+  </div>
+  <div class="footer-contact">
+    <div class="fc-brand">Verandah <span>Properties</span>, LLC</div>
+    <p>
+      4767 New Broad St., Orlando, FL 32812<br>
+      Office: <a href="tel:4078550331">407-855-0331</a><br>
+      <a href="https://www.verandahproperties.com">verandahproperties.com</a>
+    </p>
+  </div>
+</div>
+<div class="footer-bottom">
+  This document is an informational overview only and does not constitute a management agreement or legal advice. Fees and terms subject to the executed Exclusive Rental Management Agreement.
+</div>
+
+<script>
+function toggle(btn){
+  const body = btn.nextElementSibling;
+  const open = body.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+}
+function fmt(n){ return '$' + Math.round(n).toLocaleString(); }
+function calc(){
+  const rent = parseFloat(document.getElementById('rent').value)||0;
+  const mort = parseFloat(document.getElementById('mortgage').value)||0;
+  const other = parseFloat(document.getElementById('other').value)||0;
+  const mgmt = rent * 0.075;
+  const lease = rent * 0.50;
+  const flow = rent - mort - other - mgmt;
+  const annual = (flow * 12) - lease;
+  document.getElementById('mgmt').textContent = fmt(mgmt);
+  document.getElementById('lease').textContent = fmt(lease);
+  document.getElementById('monthly').textContent = fmt(flow) + '/mo';
+  document.getElementById('annual').textContent = fmt(annual);
+}
+calc();
+</script>
+</body>
+</html>
